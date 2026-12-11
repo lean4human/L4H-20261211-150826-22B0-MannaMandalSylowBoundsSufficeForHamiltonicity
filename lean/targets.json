@@ -31,9 +31,9 @@
         ],
         "locator": "Problem Seven dot Ten, first question, Section Seven dot Four, printed page fifteen. See also the two bounds on printed page thirteen. 第七点四节，问题七点一零第一问，印刷版第十五页。两个上界见印刷版第十三页。",
         "path": "README.md",
-        "prior_credit": "Manna and Mandal posed the question and proved necessity for nontrivial groups and sufficiency when all Sylow subgroups except possibly one are cyclic. Their graph definition credits Anitha and Rajkumar. TrureTuring contributors gave a nontrivial counterexample of order two thousand twenty-five using a cut in two Sylow coordinates. 问题由 Manna 与 Mandal 提出。他们证明了非平凡情形的必要性，并在至多一个西洛子群不是循环群时证明了充分性。图的定义源自 Anitha 与 Rajkumar。TrureTuring 贡献者利用两个西洛坐标上的顶点割给出了二千零二十五阶的非平凡反例。",
-        "revision": "f79d99c7aa41c81d727b848fa70a8125a4bc3165",
-        "sha256": "b28fa86aeda7a3b55b03841018e4af91b7d849d3d3e5ea8891c78b412e3e8d35"
+        "prior_credit": "Manna and Mandal posed the question and proved necessity for nontrivial odd factors and sufficiency for nontrivial odd factors with at most one noncyclic Sylow subgroup. Their graph definition credits Anitha and Rajkumar. TrureTuring contributors gave a nontrivial counterexample of order two thousand twenty-five using a cut in two Sylow coordinates. 问题由 Manna 与 Mandal 提出。他们证明了奇阶因子非平凡时两个上界的必要性，以及奇阶因子非平凡且至多一个西洛子群不是循环群时的充分性。图的定义源自 Anitha 与 Rajkumar。TrureTuring 贡献者利用两个西洛坐标上的顶点割给出了二千零二十五阶的非平凡反例。",
+        "revision": "7bb8c3acadc9602a2ca9fd44b048bc88bd34c808",
+        "sha256": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050"
       },
       "state": "preparing",
       "target_digest": "d0a2808782ae17cc2845e6d53a9a2cca0ce07d0d8d9c47b76366695eee610462"
