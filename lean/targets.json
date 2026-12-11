@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-150826-22B0-MannaMandalSylowBoundsSufficeForHamiltonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(K\\) be a finite nilpotent group of odd order, and let \\(C_2\\) be the cyclic group of order two. For each prime \\(p\\) dividing \\(|K|\\), let \\(P\\) be the Sylow \\(p\\)-subgroup of \\(K\\) and put \\(m_p=|K|/|P|\\). Let \\(N_p(P)\\) count the subgroups of \\(P\\) of order \\(p\\). For a cyclic subgroup \\(C\\le P\\), let \\(c_P(C)\\) count the cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup. Let \\(\\varphi\\) be Euler's totient function.\n\nSuppose that for every prime \\(p\\) dividing \\(|K|\\), the following two bounds hold:\n\\[\n\\begin{aligned}\n\\text{(H1)}\\qquad &N_p(P)\\le 2m_p,\\\\\n\\text{(H2)}\\qquad &c_P(C)\\le 2\\varphi(|C|)m_p-1\n    &&\\text{for every nontrivial cyclic subgroup }C\\le P.\n\\end{aligned}\n\\]\n\nMust the prime index elements graph \\(\\Gamma(K\\times C_2)\\) have a Hamiltonian cycle?",
+          "title": "Do the two Sylow bounds suffice for Hamiltonicity of the prime index elements graph?",
+          "value": "The question asks whether separate counts in the Sylow factors determine the existence of a spanning cycle in the prime index elements graph of the product with the cyclic group of order two. A cut involving two Sylow factors gives a further obstruction."
+        },
+        "zh": {
+          "statement": "设 \\(K\\) 是有限奇数阶幂零群，\\(C_2\\) 是二阶循环群。对每个整除 \\(|K|\\) 的素数 \\(p\\)，令 \\(P\\) 为 \\(K\\) 的西洛 \\(p\\) 子群，并设 \\(m_p=|K|/|P|\\)。记 \\(N_p(P)\\) 为 \\(P\\) 中 \\(p\\) 阶子群的个数。对循环子群 \\(C\\le P\\)，记 \\(c_P(C)\\) 为使 \\(C\\) 成为其极大真子群的循环子群 \\(D\\le P\\) 的个数。记 \\(\\varphi\\) 为欧拉函数。\n\n假设对每个整除 \\(|K|\\) 的素数 \\(p\\)，以下两个上界都成立：\n\\[\n\\begin{aligned}\n\\text{(H1)}\\qquad &N_p(P)\\le 2m_p,\\\\\n\\text{(H2)}\\qquad &c_P(C)\\le 2\\varphi(|C|)m_p-1\n    &&\\text{对每个非平凡循环子群 }C\\le P\\text{ 均成立。}\n\\end{aligned}\n\\]\n\n素指数元素图 \\(\\Gamma(K\\times C_2)\\) 是否必有哈密顿圈？",
+          "title": "两个西洛子群上界能否保证素指数元素图有哈密顿圈？",
+          "value": "本问考察各西洛因子内的独立计数能否保证该群与二阶循环群的直积的素指数元素图存在哈密顿圈。涉及两个西洛因子的顶点割给出了额外的障碍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pallabi Manna",
+          "Santanu Mandal"
+        ],
+        "locator": "Problem Seven dot Ten, first question, Section Seven dot Four, printed page fifteen. See also the two bounds on printed page thirteen. 第七点四节，问题七点一零第一问，印刷版第十五页。两个上界见印刷版第十三页。",
+        "path": "README.md",
+        "prior_credit": "Manna and Mandal posed the question and proved necessity for nontrivial groups and sufficiency when all Sylow subgroups except possibly one are cyclic. Their graph definition credits Anitha and Rajkumar. TrureTuring contributors gave a nontrivial counterexample of order two thousand twenty-five using a cut in two Sylow coordinates. 问题由 Manna 与 Mandal 提出。他们证明了非平凡情形的必要性，并在至多一个西洛子群不是循环群时证明了充分性。图的定义源自 Anitha 与 Rajkumar。TrureTuring 贡献者利用两个西洛坐标上的顶点割给出了二千零二十五阶的非平凡反例。",
+        "revision": "f79d99c7aa41c81d727b848fa70a8125a4bc3165",
+        "sha256": "b28fa86aeda7a3b55b03841018e4af91b7d849d3d3e5ea8891c78b412e3e8d35"
+      },
+      "state": "preparing",
+      "target_digest": "d0a2808782ae17cc2845e6d53a9a2cca0ce07d0d8d9c47b76366695eee610462"
+    }
+  }
 }
