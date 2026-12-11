@@ -24,6 +24,30 @@
           "value": "本问考察各西洛因子内的独立计数能否保证该群与二阶循环群的直积的素指数元素图存在哈密顿圈。涉及两个西洛因子的顶点割给出了额外的障碍。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group has no prime divisors, and its product graph is the single edge. The root subgroup is covered by the first bound. The second bound has a positive product before its subtraction.",
+        "correspondence": {
+          "conclusion": "A spanning cycle must exist in the prime index elements graph of the group times the cyclic group of order two.",
+          "correspondence": "The Lean target counts subgroups by finite subtype cardinalities, uses subgroup covers for cyclic children, and takes the disjunction of the two strict prime-index inclusions for adjacency.",
+          "definitions": "Definition One dot One supplies the vertex and edge rule. The final paragraph of printed page thirteen supplies the Sylow index, the order-prime count, the cyclic child count and the two thresholds.",
+          "hypotheses": "The antecedent requires a finite nilpotent group of odd order and both bounds at every prime divisor of its order. The second bound ranges over every nontrivial cyclic subgroup of the unique Sylow subgroup at that prime.",
+          "reviewer": "site-review-G20FqE0m6cj47zDIrP62BBvjAweftBFOplScV9y5Uek",
+          "scope": "The proposition covers the first question with its stated odd-order domain, including the trivial group. The same paragraph independently asks whether the first bound implies the second and whether a Hamiltonian path implies a Hamiltonian cycle.",
+          "source_statement": "The first question of Problem Seven dot Ten in Manna and Mandal, printed page fifteen, asks for sufficiency of both bounds for Hamiltonicity."
+        },
+        "dependencies": "Definition One dot One gives the graph. Printed page thirteen defines the two bounds and page fifteen states the first question. The Lean target uses Mathlib definitions. The independent counterexample is documented at the pinned TrureTuring declaration.",
+        "domains": "The group is finite with odd order and nilpotent. Prime divisors are natural numbers. All subgroup and graph quantifiers range within the stated finite groups.",
+        "evidence": {
+          "audit_sha256": "08380fa7a946bf79385211956b4b8fa1499db13a0e7c0412b5de4175b3c1deca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "693b9615766adc3e25792ba7356f67fa0cb0f6b1df42285700c86eb63c510e74"
+        },
+        "nonvacuity": "The two bounds can both hold for a nontrivial group, including the cyclic group of order three. The fixed upstream refutation exhibits a larger group satisfying both bounds.",
+        "preparer": "site-publication-7bb8c3acadc9602a2ca9fd44b048bc88bd34c808",
+        "reviewer": "site-review-G20FqE0m6cj47zDIrP62BBvjAweftBFOplScV9y5Uek",
+        "source_sha256": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050",
+        "target_digest": "d0a2808782ae17cc2845e6d53a9a2cca0ce07d0d8d9c47b76366695eee610462"
+      },
       "source": {
         "authors": [
           "Pallabi Manna",
@@ -35,7 +59,7 @@
         "revision": "7bb8c3acadc9602a2ca9fd44b048bc88bd34c808",
         "sha256": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d0a2808782ae17cc2845e6d53a9a2cca0ce07d0d8d9c47b76366695eee610462"
     }
   }
