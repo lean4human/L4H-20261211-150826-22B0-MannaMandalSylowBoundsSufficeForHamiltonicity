@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(K\\) be a finite nilpotent group of odd order, and let \\(C_2\\) be the cyclic group of order two.",
+      "id": "finite-odd-nilpotent-domain",
+      "lean_fragment": "∀ (K : Type) [Group K] [Fintype K],\n    Group.IsNilpotent K → Odd (Nat.card K) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each prime \\(p\\) dividing \\(|K|\\), let \\(P\\) be the Sylow \\(p\\)-subgroup of \\(K\\) and put \\(m_p=|K|/|P|\\).",
+      "id": "prime-divisors-and-sylow-index",
+      "lean_fragment": "∀ (p : ℕ), p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n      let m := Nat.card K / Nat.card P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(N_p(P)\\) count the subgroups of \\(P\\) of order \\(p\\). For a cyclic subgroup \\(C\\le P\\), let \\(c_P(C)\\) count the cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup. Let \\(\\varphi\\) be Euler's totient function.\n\nSuppose that for every prime \\(p\\) dividing \\(|K|\\), the following two bounds hold:\n\\[\n\\begin{aligned}\n\\text{(H1)}\\qquad &N_p(P)\\le 2m_p,\\\\\n\\text{(H2)}\\qquad &c_P(C)\\le 2\\varphi(|C|)m_p-1\n    &&\\text{for every nontrivial cyclic subgroup }C\\le P.\n\\end{aligned}\n\\]",
+      "id": "first-sylow-bound",
+      "lean_fragment": "Nat.card {A : Subgroup P // Nat.card A = p} ≤ 2 * m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a cyclic subgroup \\(C\\le P\\), let \\(c_P(C)\\) count the cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup. Let \\(\\varphi\\) be Euler's totient function.\n\nSuppose that for every prime \\(p\\) dividing \\(|K|\\), the following two bounds hold:\n\\[\n\\begin{aligned}\n\\text{(H1)}\\qquad &N_p(P)\\le 2m_p,\\\\\n\\text{(H2)}\\qquad &c_P(C)\\le 2\\varphi(|C|)m_p-1\n    &&\\text{for every nontrivial cyclic subgroup }C\\le P.\n\\end{aligned}\n\\]",
+      "id": "second-sylow-bound",
+      "lean_fragment": "∀ C : Subgroup P, C ≠ ⊥ → IsCyclic C →\n          Nat.card {D : Subgroup P // IsCyclic D ∧ C ⋖ D} ≤\n            2 * Nat.totient (Nat.card C) * m - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite group \\(G\\), the simple graph \\(\\Gamma(G)\\) has the elements of \\(G\\) as vertices. Distinct vertices \\(x,y\\) are adjacent precisely when \\(\\langle x\\rangle<\\langle y\\rangle\\) and \\([\\langle y\\rangle:\\langle x\\rangle]\\) is prime, or \\(\\langle y\\rangle<\\langle x\\rangle\\) and \\([\\langle x\\rangle:\\langle y\\rangle]\\) is prime.",
+      "id": "element-graph-adjacency",
+      "lean_fragment": "let G : SimpleGraph (K × Multiplicative (ZMod 2)) := {\n      Adj g h :=\n        (Subgroup.zpowers g < Subgroup.zpowers h ∧\n          Nat.Prime ((Subgroup.zpowers g).relIndex (Subgroup.zpowers h))) ∨\n        (Subgroup.zpowers h < Subgroup.zpowers g ∧\n          Nat.Prime ((Subgroup.zpowers h).relIndex (Subgroup.zpowers g)))\n      symm.symm _ _ := Or.symm\n      loopless.irrefl g := by simp",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the prime index elements graph \\(\\Gamma(K\\times C_2)\\) have a Hamiltonian cycle?",
+      "id": "hamiltonian-cycle-sufficiency",
+      "lean_fragment": "loopless.irrefl g := by simp\n    }\n    G.IsHamiltonian",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The domain includes the trivial group \\(K=1\\), for which there are no prime divisors.",
+      "id": "trivial-group-boundary",
+      "lean_fragment": "∀ (K : Type) [Group K] [Fintype K],\n    Group.IsNilpotent K → Odd (Nat.card K) →\n    (∀ (p : ℕ), p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7bb8c3acadc9602a2ca9fd44b048bc88bd34c808",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the first question of Problem Seven dot Ten for every finite nilpotent group of odd order, including the trivial group. It assumes both bounds for each prime divisor and asks for a Hamiltonian cycle in the specified elements graph.",
+      "credit": "Pallabi Manna and Santanu Mandal posed the first question in their 2026 preprint. They proved that both bounds are necessary for Hamiltonicity when the odd-order factor is nontrivial and sufficient when that factor is nontrivial and has at most one noncyclic Sylow subgroup. Anitha and Rajkumar introduced the graph. TrureTuring contributors gave a counterexample using an odd-order factor of order two thousand twenty-five and a vertex cut involving two Sylow factors.",
+      "motivation": "The two bounds control counts of prime-order subgroups and immediate cyclic overgroups inside each Sylow factor. Manna and Mandal ask whether these local counts suffice for a spanning cycle in the prime index elements graph of the direct product with the cyclic group of order two.",
+      "statement": "Let \\(K\\) be a finite nilpotent group of odd order, and let \\(C_2\\) be the cyclic group of order two. For each prime \\(p\\) dividing \\(|K|\\), let \\(P\\) be the Sylow \\(p\\)-subgroup of \\(K\\) and put \\(m_p=|K|/|P|\\). Let \\(N_p(P)\\) count the subgroups of \\(P\\) of order \\(p\\). For a cyclic subgroup \\(C\\le P\\), let \\(c_P(C)\\) count the cyclic subgroups \\(D\\le P\\) in which \\(C\\) is a maximal proper subgroup. Let \\(\\varphi\\) be Euler's totient function.\n\nSuppose that for every prime \\(p\\) dividing \\(|K|\\), the following two bounds hold:\n\\[\n\\begin{aligned}\n\\text{(H1)}\\qquad &N_p(P)\\le 2m_p,\\\\\n\\text{(H2)}\\qquad &c_P(C)\\le 2\\varphi(|C|)m_p-1\n    &&\\text{for every nontrivial cyclic subgroup }C\\le P.\n\\end{aligned}\n\\]\n\nMust the prime index elements graph \\(\\Gamma(K\\times C_2)\\) have a Hamiltonian cycle?",
+      "title": "Do the two Sylow bounds suffice for Hamiltonicity of the prime index elements graph?"
+    },
+    "zh": {
+      "contribution": "该命题形式化了问题七点一零的第一问，涵盖所有有限奇数阶幂零群，包括平凡群。命题对群阶的每个素因子假设两个上界，结论要求指定的元素图存在哈密顿圈。",
+      "credit": "Pallabi Manna 与 Santanu Mandal 在二零二六年的预印本中提出第一问。他们证明，奇阶因子非平凡时两个上界是哈密顿性的必要条件，奇阶因子非平凡且至多一个西洛子群不是循环群时两个上界也是充分条件。Anitha 与 Rajkumar 引入了该图。TrureTuring 贡献者用二千零二十五阶的奇阶因子及涉及两个西洛因子的顶点割给出反例。",
+      "motivation": "两个上界分别控制各西洛因子中的素数阶子群数，以及使指定子群成为极大真子群的循环子群数。Manna 与 Mandal 询问这些局部计数能否保证该群与二阶循环群的直积的素指数元素图存在哈密顿圈。",
+      "statement": "设 \\(K\\) 是有限奇数阶幂零群，\\(C_2\\) 是二阶循环群。对每个整除 \\(|K|\\) 的素数 \\(p\\)，令 \\(P\\) 为 \\(K\\) 的西洛 \\(p\\) 子群，并设 \\(m_p=|K|/|P|\\)。记 \\(N_p(P)\\) 为 \\(P\\) 中 \\(p\\) 阶子群的个数。对循环子群 \\(C\\le P\\)，记 \\(c_P(C)\\) 为使 \\(C\\) 成为其极大真子群的循环子群 \\(D\\le P\\) 的个数。记 \\(\\varphi\\) 为欧拉函数。\n\n假设对每个整除 \\(|K|\\) 的素数 \\(p\\)，以下两个上界都成立：\n\\[\n\\begin{aligned}\n\\text{(H1)}\\qquad &N_p(P)\\le 2m_p,\\\\\n\\text{(H2)}\\qquad &c_P(C)\\le 2\\varphi(|C|)m_p-1\n    &&\\text{对每个非平凡循环子群 }C\\le P\\text{ 均成立。}\n\\end{aligned}\n\\]\n\n素指数元素图 \\(\\Gamma(K\\times C_2)\\) 是否必有哈密顿圈？",
+      "title": "两个西洛子群上界能否保证素指数元素图有哈密顿圈？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-150826-22B0-MannaMandalSylowBoundsSufficeForHamiltonicity",
+  "review_scope": {
+    "boundary_cases": "The trivial group has no prime divisors, and its product graph is the single edge. The root subgroup is covered by the first bound. The second bound has a positive product before its subtraction.",
+    "correspondence": {
+      "conclusion": "A spanning cycle must exist in the prime index elements graph of the group times the cyclic group of order two.",
+      "correspondence": "The Lean target counts subgroups by finite subtype cardinalities, uses subgroup covers for cyclic children, and takes the disjunction of the two strict prime-index inclusions for adjacency.",
+      "definitions": "Definition One dot One supplies the vertex and edge rule. The final paragraph of printed page thirteen supplies the Sylow index, the order-prime count, the cyclic child count and the two thresholds.",
+      "hypotheses": "The antecedent requires a finite nilpotent group of odd order and both bounds at every prime divisor of its order. The second bound ranges over every nontrivial cyclic subgroup of the unique Sylow subgroup at that prime.",
+      "reviewer": "site-review-G20FqE0m6cj47zDIrP62BBvjAweftBFOplScV9y5Uek",
+      "scope": "The proposition covers the first question with its stated odd-order domain, including the trivial group. The same paragraph independently asks whether the first bound implies the second and whether a Hamiltonian path implies a Hamiltonian cycle.",
+      "source_statement": "The first question of Problem Seven dot Ten in Manna and Mandal, printed page fifteen, asks for sufficiency of both bounds for Hamiltonicity."
+    },
+    "dependencies": "Definition One dot One gives the graph. Printed page thirteen defines the two bounds and page fifteen states the first question. The Lean target uses Mathlib definitions. The independent counterexample is documented at the pinned TrureTuring declaration.",
+    "domains": "The group is finite with odd order and nilpotent. Prime divisors are natural numbers. All subgroup and graph quantifiers range within the stated finite groups.",
+    "nonvacuity": "The two bounds can both hold for a nontrivial group, including the cyclic group of order three. The fixed upstream refutation exhibits a larger group satisfying both bounds.",
+    "preparer": "site-publication-7bb8c3acadc9602a2ca9fd44b048bc88bd34c808",
+    "reviewer": "site-review-G20FqE0m6cj47zDIrP62BBvjAweftBFOplScV9y5Uek",
+    "source_sha256": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050",
+    "target_digest": "d0a2808782ae17cc2845e6d53a9a2cca0ce07d0d8d9c47b76366695eee610462"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pallabi Manna",
+      "Santanu Mandal"
+    ],
+    "locator": "Problem Seven dot Ten, first question, Section Seven dot Four, printed page fifteen. See also the two bounds on printed page thirteen. 第七点四节，问题七点一零第一问，印刷版第十五页。两个上界见印刷版第十三页。",
+    "path": "README.md",
+    "prior_credit": "Manna and Mandal posed the question and proved necessity for nontrivial odd factors and sufficiency for nontrivial odd factors with at most one noncyclic Sylow subgroup. Their graph definition credits Anitha and Rajkumar. TrureTuring contributors gave a nontrivial counterexample of order two thousand twenty-five using a cut in two Sylow coordinates. 问题由 Manna 与 Mandal 提出。他们证明了奇阶因子非平凡时两个上界的必要性，以及奇阶因子非平凡且至多一个西洛子群不是循环群时的充分性。图的定义源自 Anitha 与 Rajkumar。TrureTuring 贡献者利用两个西洛坐标上的顶点割给出了二千零二十五阶的非平凡反例。",
+    "revision": "7bb8c3acadc9602a2ca9fd44b048bc88bd34c808",
+    "sha256": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050"
+  },
+  "source_digest": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050",
+  "sources": {
+    "README.md": {
+      "sha256": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type) [Group K] [Fintype K],\n    Group.IsNilpotent K → Odd (Nat.card K) →\n    (∀ (p : ℕ), p.Prime → p ∣ Nat.card K → ∀ P : Sylow p K,\n      let m := Nat.card K / Nat.card P\n      Nat.card {A : Subgroup P // Nat.card A = p} ≤ 2 * m ∧\n        ∀ C : Subgroup P, C ≠ ⊥ → IsCyclic C →\n          Nat.card {D : Subgroup P // IsCyclic D ∧ C ⋖ D} ≤\n            2 * Nat.totient (Nat.card C) * m - 1) →\n    let _ : DecidableEq K := Classical.decEq K\n    let G : SimpleGraph (K × Multiplicative (ZMod 2)) := {\n      Adj g h :=\n        (Subgroup.zpowers g < Subgroup.zpowers h ∧\n          Nat.Prime ((Subgroup.zpowers g).relIndex (Subgroup.zpowers h))) ∨\n        (Subgroup.zpowers h < Subgroup.zpowers g ∧\n          Nat.Prime ((Subgroup.zpowers h).relIndex (Subgroup.zpowers g)))\n      symm.symm _ _ := Or.symm\n      loopless.irrefl g := by simp\n    }\n    G.IsHamiltonian\n",
+    "state": "preparing",
+    "target_digest": "d0a2808782ae17cc2845e6d53a9a2cca0ce07d0d8d9c47b76366695eee610462"
+  },
+  "target_id": "proposition"
+}
