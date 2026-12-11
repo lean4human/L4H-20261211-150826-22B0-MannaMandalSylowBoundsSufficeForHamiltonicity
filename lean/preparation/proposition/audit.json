@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The literal question allows the trivial group. Its order is one, which is odd, and the trivial group is nilpotent.",
+      "clause": "finite-odd-nilpotent-domain",
+      "conclusion": "The conclusion for every group in this domain is conditional on the two bounds for its Sylow subgroups.",
+      "definitions": "The cardinality is the cardinality of the carrier. The group class and the nilpotence predicate encode the usual group-theoretic notions.",
+      "dependencies": "The group, finite enumeration, cardinality, oddness and nilpotence come from Mathlib.",
+      "hypotheses": "Nilpotence and odd group order are antecedents of the implication for each finite group.",
+      "nonvacuity": "Cyclic groups of odd order give concrete finite nilpotent groups in the domain, including the cyclic group of order three.",
+      "quantifiers": "The outer universal binder ranges over finite group carriers, with a group structure and a finite enumeration.",
+      "scope_and_credit": "Manna and Mandal specify the domain in the opening sentence of Problem Seven dot Ten on printed page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order of one has no prime divisor, so the inner family of inequalities is vacuous in that case.",
+      "clause": "prime-divisors-and-sylow-index",
+      "conclusion": "At each guarded prime and Sylow subgroup the same local index is used as the factor in both inequalities.",
+      "definitions": "The local natural number is the group order divided by the Sylow subgroup order. The subgroup order divides the group order, so this is the exact index.",
+      "dependencies": "The divisibility property of subgroup cardinalities and the unique Sylow subgroups of finite nilpotent groups justify the cardinality quotient and the universal subgroup binder.",
+      "hypotheses": "Primality and divisibility are the two guards on the natural number. Finite nilpotence makes the Sylow subgroup unique for each such prime.",
+      "nonvacuity": "For the cyclic group of order three, the prime three qualifies, its Sylow subgroup is the whole group and the index is one.",
+      "quantifiers": "The inner universal quantifier ranges over primes dividing the order of the group and then over their Sylow subgroups.",
+      "scope_and_credit": "The last paragraph on printed page thirteen defines the index. Problem Seven dot Ten explicitly quantifies over all prime divisors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an eligible prime, the Sylow group has positive order and the index is positive. For a trivial original group, there is no eligible prime.",
+      "clause": "first-sylow-bound",
+      "conclusion": "The counted cardinality must be at most the threshold. The inequality allows equality.",
+      "definitions": "The subtype contains subgroups of the Sylow group. The trivial subgroup is maximal in precisely its prime-order cyclic overgroups, so this count equals the root child count.",
+      "dependencies": "The subtype cardinality uses the finite subgroup lattice of a finite group. The two-times-index expression uses natural number arithmetic.",
+      "hypotheses": "This is the first conjunct of the common antecedent. The threshold is twice the index of the Sylow subgroup in the original group.",
+      "nonvacuity": "The cyclic group of order three has one subgroup of order three, and this count is within the bound of two.",
+      "quantifiers": "For each eligible prime and Sylow subgroup, the count includes all subgroups of that Sylow subgroup whose order is the prime.",
+      "scope_and_credit": "The root count and the first bound belong to the definitions immediately preceding Theorem Seven dot Six in the Manna and Mandal preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup belongs to the first bound. For each subgroup in the second bound the totient and index are positive, so natural subtraction agrees with integer subtraction here.",
+      "clause": "second-sylow-bound",
+      "conclusion": "The number of cyclic covers must be at most twice the product of the totient and index, decreased by one.",
+      "definitions": "The counted subtype requires a cyclic overgroup and a cover of the smaller subgroup in the subgroup lattice. This cover means that the smaller subgroup is maximal proper in the overgroup.",
+      "dependencies": "Every subgroup between the smaller subgroup and a cyclic overgroup is also cyclic. Thus the full lattice cover encodes the child relation in the cyclic subgroup tree.",
+      "hypotheses": "Nontriviality and cyclicity guard the smaller subgroup. The bound uses Euler totient of its order and the same Sylow index as the first bound.",
+      "nonvacuity": "In the cyclic group of order three the subgroup of order three qualifies and has zero larger cyclic covers, within the bound of three.",
+      "quantifiers": "Within each eligible Sylow subgroup, the second conjunct is universal over nontrivial cyclic subgroups.",
+      "scope_and_credit": "Manna and Mandal define the child count and the second bound on printed page thirteen. The first question assumes this bound together with the root bound. Their partial sufficiency theorem assumes a nontrivial odd-order factor and a cyclic complement to the selected nontrivial Sylow subgroup.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices generating equal cyclic subgroups fail both strict-inclusion tests. In particular, a vertex cannot be adjacent to itself.",
+      "clause": "element-graph-adjacency",
+      "conclusion": "The symmetric disjunction and irreflexivity define the undirected simple graph in the Hamiltonicity conclusion.",
+      "definitions": "Each vertex generates a cyclic subgroup. One disjunct requires strict inclusion and prime relative index, and the other disjunct exchanges the vertices.",
+      "dependencies": "Mathlib supplies generated cyclic subgroups, their relative index and simple graphs. The strict subgroup order enforces looplessness.",
+      "hypotheses": "The product group uses the multiplicative form of the additive cyclic group of order two. Each relative index takes the smaller subgroup as its first argument.",
+      "nonvacuity": "The cyclic group of order two itself gives an edge from the identity to the other element, with relative index two.",
+      "quantifiers": "The graph uses every element of the product group as a vertex. The adjacency expression gives a test for each pair of vertices.",
+      "scope_and_credit": "Definition One dot One on printed page one records the graph introduced by Anitha and Rajkumar. Manna and Mandal apply it to the direct product in the first question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor of order two gives a graph with two vertices when the original group is trivial. That graph is a single edge and has no cycle.",
+      "clause": "hamiltonian-cycle-sufficiency",
+      "conclusion": "The proposition asks for a Hamiltonian cycle under the bounds, in the sufficiency direction.",
+      "definitions": "Hamiltonicity is the existence of a spanning cycle in this graph. Its vertex set always has at least two elements, because of the order-two factor.",
+      "dependencies": "The conclusion uses the Mathlib Hamiltonicity predicate on the graph constructed in the target itself.",
+      "hypotheses": "The theorem statement places the two bounds for all prime divisors before the graph conclusion, after the nilpotence and oddness assumptions.",
+      "nonvacuity": "The hypotheses hold for nontrivial groups as well. The registered upstream counterexample satisfies both bounds on a group of order two thousand twenty-five.",
+      "quantifiers": "Each finite odd nilpotent group satisfying the complete family of bounds is required to yield a Hamiltonian graph.",
+      "scope_and_credit": "This is the first question in Problem Seven dot Ten. The two other questions ask for the implication between bounds and the implication from a spanning path to a spanning cycle.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The question quantifies over odd orders, including the order one. The hypotheses of Theorems Seven dot Six and Seven dot Seven apply in the nontrivial odd-order setting.",
+      "clause": "trivial-group-boundary",
+      "conclusion": "The universal claim still requires a spanning cycle at the trivial group. The paper identifies the resulting graph as a two-vertex path.",
+      "definitions": "A group of cardinality one has the unique trivial group structure up to isomorphism. Its product with the order-two cyclic group gives the same graph as that order-two group.",
+      "dependencies": "The graph of the order-two cyclic group is identified in the proof of Theorem Seven dot Nine. Corollary Seven dot Eight gives the range of Hamiltonian cyclic-group graphs.",
+      "hypotheses": "The trivial group satisfies the nilpotence and odd-order assumptions, and both prime-divisor bounds hold vacuously.",
+      "nonvacuity": "The boundary case is instantiated by the one-element group, so it is an actual instance of the universal implication.",
+      "quantifiers": "The outer quantifier covers the trivial group and the inner quantifier has an empty set of eligible primes at that group.",
+      "scope_and_credit": "The paper gives the unrestricted first question. The Trureturing result refutes its restriction to nontrivial groups and thereby the unrestricted claim as well.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "693b9615766adc3e25792ba7356f67fa0cb0f6b1df42285700c86eb63c510e74",
+  "repository": "lean4human/L4H-20261211-150826-22B0-MannaMandalSylowBoundsSufficeForHamiltonicity",
+  "reviewer_operation": "site-review-G20FqE0m6cj47zDIrP62BBvjAweftBFOplScV9y5Uek",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening sentence of Problem Seven dot Ten and its first question on printed page fifteen specify the domain of all odd-order nilpotent groups and the sufficiency direction. The paper restricts its groups to finite groups throughout. The final paragraph on printed page thirteen defines both bounds for every prime divisor, and Definition One dot One defines the symmetric adjacency by strict cyclic subgroup containment of prime index. The target includes the order-one boundary of the question. Theorems Seven dot Six and Seven dot Seven give necessity in the nontrivial odd-order case and sufficiency when the odd-order factor is nontrivial and has at most one noncyclic Sylow subgroup. The fixed TrureTuring counterexample answers this first question even for a nontrivial odd-order factor of order two thousand twenty-five. The other two questions have antecedents and conclusions stated separately in the paper.",
+  "source_digest": "75146e3aa8087b0f86bb535d4c4fdc11b4026bad268ce4179e4e553923cf6050",
+  "target_id": "proposition"
+}
